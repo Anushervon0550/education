@@ -1,0 +1,131 @@
+package main
+
+import "fmt"
+
+func printValue(v interface{}) {
+	fmt.Println(v)
+}
+func check(v interface{}) {
+	num, ok := v.(int)
+	if ok {
+		fmt.Println("Это int:", num)
+	} else {
+		fmt.Println("Это не int")
+	}
+}
+func detectType(v interface{}) {
+	switch v.(type) {
+	case int:
+		fmt.Println("Это int")
+	case string:
+		fmt.Println("Это string")
+	case bool:
+		fmt.Println("Это bool")
+	default:
+		fmt.Println("Неизвестный тип")
+	}
+}
+func main() {
+	printValue(10)
+	printValue("Hello")
+	printValue(true)
+	check(10)
+}
+🔥 ПОЕХАЛИ, БРАТИШКА
+Начинаем следующий уровень Go — очень важную тему.
+
+🧠 ТЕМА: interface{} (пустой интерфейс) + type switch
+❓ Что такое interface{}
+interface{}
+👉 Это тип, который может принять ЛЮБОЕ значение
+Потому что любой тип в Go реализует пустой интерфейс.
+
+В современном Go он ещё называется:
+
+any
+(это одно и то же)
+
+🧩 Простой пример
+func printValue(v interface{}) {
+    fmt.Println(v)
+}
+
+func main() {
+    printValue(10)
+    printValue("Hello")
+    printValue(true)
+}
+✔️ Работает, потому что interface{} принимает всё
+
+⚠️ НО ВАЖНО
+Если внутри interface{} — любой тип,
+то Go НЕ ЗНАЕТ, что там конкретно лежит.
+
+❌ Так делать нельзя:
+
+v + 10 // ошибка
+👉 Нужно узнать тип
+
+🔍 type assertion (проверка типа)
+func check(v interface{}) {
+    num, ok := v.(int)
+    if ok {
+        fmt.Println("Это int:", num)
+    } else {
+        fmt.Println("Это не int")
+    }
+}
+🚀 ЛУЧШИЙ СПОСОБ — type switch
+🔥 Это очень важная фича Go
+
+🧠 type switch
+func detectType(v interface{}) {
+    switch v.(type) {
+    case int:
+        fmt.Println("Это int")
+    case string:
+        fmt.Println("Это string")
+    case bool:
+        fmt.Println("Это bool")
+    default:
+        fmt.Println("Неизвестный тип")
+    }
+}
+🟦 ПОЛНЫЙ ПРИМЕР
+package main
+
+import "fmt"
+
+func detectType(v interface{}) {
+    switch value := v.(type) {
+    case int:
+        fmt.Println("int:", value)
+    case string:
+        fmt.Println("string:", value)
+    case bool:
+        fmt.Println("bool:", value)
+    default:
+        fmt.Println("unknown type")
+    }
+}
+
+func main() {
+    detectType(10)
+    detectType("Go")
+    detectType(true)
+    detectType(3.14)
+}
+🏁 ГДЕ ЭТО ИСПОЛЬЗУЕТСЯ
+JSON
+
+HTTP
+
+логирование
+
+универсальные функции
+
+фреймворки
+
+any в Go 1.18+
+
+👉 без этого Go не Go

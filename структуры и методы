@@ -1,0 +1,27 @@
+package main
+
+import "fmt"
+
+type Car struct {
+	Brand string
+	Speed int
+}
+
+func main() {
+	cars := Car{"Mercedes", 280}
+	accelerate(&cars)
+	fmt.Println(cars.Brand, cars.Speed)
+	cars.Accelerate()
+	fmt.Println(cars.Brand, cars.Speed)
+	fmt.Println(cars.Info())
+}
+func accelerate(c *Car) {
+	c.Speed += 10
+}
+func (c *Car) Accelerate() {
+	c.Speed += 20
+}
+func (c Car) Info() string {
+	u := fmt.Sprintln("Car:", c.Brand, ";", "Speed:", c.Speed)
+	return u
+}

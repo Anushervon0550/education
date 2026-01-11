@@ -1,0 +1,27 @@
+package main
+
+import "fmt"
+
+func printType(v interface{}) {
+	switch value := v.(type) {
+	case int:
+		fmt.Println(value, "this is int score")
+	case string:
+		fmt.Println(value, "this is string score")
+	case float64:
+		fmt.Println(value, "this is float64 score")
+	case bool:
+		fmt.Println(value, "this is bool score")
+	default:
+		fmt.Println(value, "Неизвестное значение")
+	}
+
+}
+
+func main() {
+	printType(10)
+	printType("Hello")
+	printType(3.14)
+	printType(true)
+	printType(0)
+}

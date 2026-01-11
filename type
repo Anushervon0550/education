@@ -1,0 +1,33 @@
+package main
+
+import "fmt"
+
+func main() {
+	type money int
+	var balance money = 100
+	println("Balance:", balance)
+	type Person struct {
+		Name string
+		Age  int
+	}
+	var John Person
+	fmt.Println(John)
+
+	John.Name = "John Doe"
+	John.Age = 30
+	fmt.Println("Updated Person:", John)
+
+	Bard := Person{
+		Name: "Bard AI",
+		Age:  1,
+	}
+	fmt.Println("Another Person:", Bard)
+	for i := 0; ; i++ {
+		var a string
+		a = fmt.Sprintf("%v)%s", i, "Running...")
+		fmt.Println(a)
+		if i == 500000 {
+			break
+		}
+	}
+}

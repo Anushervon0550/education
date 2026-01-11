@@ -1,0 +1,55 @@
+package main
+
+import "fmt"
+
+type Speaker interface {
+	Speak() string
+}
+type Person struct {
+	Name string
+}
+
+func (p Person) Speak() string {
+	return "Hello, my name is " + p.Name
+}
+func saySomething(s Speaker) {
+	fmt.Println(s.Speak())
+}
+func main() {
+	p := Person{"BABANANAS"}
+	saySomething(p)
+}
+////////////////////////////////
+package main
+
+import "fmt"
+
+type Sounder interface {
+	Sound() string
+}
+
+type Dog struct {
+	Name string
+}
+
+func (d Dog) Sound() string {
+	return "Dog " + d.Name + " Barks"
+}
+
+type Cat struct {
+	Name string
+}
+
+func (c Cat) Sound() string {
+	return "Cat " + c.Name + " meows"
+}
+func makeSound(s Sounder) {
+	fmt.Println(s.Sound())
+}
+
+func main() {
+	cat := Cat{"Pushistik"}
+	dog := Dog{"Barbos"}
+	makeSound(cat)
+	makeSound(dog)
+}

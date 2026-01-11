@@ -1,0 +1,23 @@
+package main
+
+import "fmt"
+
+type Mover interface {
+	Move() string
+}
+type Car struct {
+	Name string
+}
+
+func (c Car) Move() string {
+	return "Car is moving: " + c.Name
+}
+func carMove(m Mover) {
+	fmt.Println(m.Move())
+}
+
+func main() {
+	s := Car{Name: "Mercerdes"}
+	carMove(s)
+}
+//////////////////////////////////////////////
