@@ -1,0 +1,61 @@
+package main
+
+import "fmt"
+
+type Account struct {
+	Owner   string
+	Balance int
+}
+
+func (a *Account) Deposit(amount int) (int, bool) {
+	if amount <= 0 {
+		return a.Balance, false
+	} else {
+		a.Balance += amount
+		return a.Balance, true
+	}
+}
+func (a *Account) Withdraw(amount int) bool {
+	if amount > a.Balance {
+		fmt.Println("На счету недостаточно средств")
+		return false
+	} else {
+		a.Balance -= amount
+
+		return true
+	}
+}
+func (a Account) GetBalance() int {
+	return a.Balance
+}
+func (a *Account) Transfer(to *Account, amount int) bool {
+	if  a.Balance < amount||amount<=0 {
+		return false
+	} else {
+		to.Balance += amount
+		a.Balance -= amount
+		return true
+	}
+
+}
+
+func main() {
+	Owner1 := Account{
+		Owner:   "Alex",
+		Balance: 100,
+	}
+	Owner2 := &Account{
+		Owner:   "Mark",
+		Balance: 100,
+	}
+
+	fmt.Println(Owner1.Deposit(150))
+	fmt.Println(Owner1.Balance)
+	fmt.Println(Owner1.Withdraw(140))
+	fmt.Println(Owner1.Balance)
+	fmt.Println(Owner1.GetBalance())
+	fmt.Println(Owner1.Transfer(Owner2, 100))
+	fmt.Println(Owner1.Balance)
+	fmt.Println(Owner2.Balance)
+
+}

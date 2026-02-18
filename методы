@@ -1,0 +1,53 @@
+package main
+
+import (
+	"fmt"
+)
+
+type User struct {
+	Name string
+	Age  int
+}
+
+func (u User) IsAdult() bool {
+	return u.Age >= 18
+
+}
+
+func (u User) PrintInfo() {
+	fmt.Println(u)
+}
+func (u User) wrongbirthday() int {
+	u.Age += 1
+	return u.Age
+}
+func (u *User) Birthday() int {
+	u.Age += 1
+	return u.Age
+}
+func (u User) Rename1(name string) string {
+	u.Name = name
+	return u.Name
+}
+func (u *User) Rename2(name string) string {
+	u.Name = name
+	return u.Name
+}
+
+func main() {
+	Person := User{
+		Name: "Alex",
+		Age:  18,
+	}
+	Person.PrintInfo()
+	fmt.Println(Person.IsAdult())
+	fmt.Println(Person.wrongbirthday())
+	Person.PrintInfo()
+	fmt.Println(Person.Birthday())
+	Person.PrintInfo()
+	fmt.Println(Person.Rename1("Akmal"))
+	fmt.Println(Person.Name)
+	fmt.Println(Person.Rename2("Ali"))
+	fmt.Println(Person.Name)
+
+}

@@ -1,11 +1,31 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"sync"
+	"time"
+)
 
 func main() {
-	var newPointer = new(float32)
-	fmt.Printf("%T %v %v\n", newPointer, newPointer, *newPointer)
-	*newPointer = 3
-	fmt.Printf("%T %v %v", newPointer, newPointer, *newPointer)
+	funcwithWaitGroup()
+}
+func funcwithWaitGroup() {
+	start := time.Now()
+	var score int
+	var wg sync.WaitGroup
+	var mu sync.Mutex
+	for i := 0; i < 1000; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			time.Sleep(time.Nanosecond)
+			mu.Lock()
+			score++
+			mu.Unlock()
+		}()
+	}
+	wg.Wait()
 
+	fmt.Println(score)
+	fmt.Println(time.Now().Sub(start).Seconds())
 }
